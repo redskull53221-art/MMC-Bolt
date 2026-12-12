@@ -1,0 +1,6 @@
+{
+  "name": "MMC BOLT AI",
+  "description": "MMC BOLT AI — Your Intelligence. Your Power. Multi-assistant AI platform with chat, homework help, coding workspace, and AI image studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

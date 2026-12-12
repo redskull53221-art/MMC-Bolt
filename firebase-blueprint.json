@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-assigned administrator marker for RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, subscription tier, preferences, and account status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "planId": { "type": "string", "enum": ["free", "pro", "mmc_plus"] },
+        "banned": { "type": "boolean" },
+        "preferredTheme": { "type": "string", "enum": ["dark", "light", "system"] },
+        "preferredLanguage": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "planId", "banned", "preferredTheme", "preferredLanguage", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "UsageCounter": {
+      "title": "UsageCounter",
+      "description": "Atomic per-user question and image usage counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "hourlyQuestionsCount": { "type": "integer" },
+        "hourlyWindowStartMs": { "type": "integer" },
+        "hourlyImagesCount": { "type": "integer" },
+        "dailyQuestionsCount": { "type": "integer" },
+        "dailyDateKey": { "type": "string" },
+        "dailyImagesCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "totalImages": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "hourlyQuestionsCount", "hourlyWindowStartMs", "hourlyImagesCount", "dailyQuestionsCount", "dailyDateKey", "dailyImagesCount", "totalQuestions", "totalImages", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "User conversation thread metadata and folder organization.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "folder": { "type": "string" },
+        "activeAssistant": { "type": "string", "enum": ["MMC_BOLT", "FRIDAY", "CODDER", "BIGAPPLE"] },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "folder", "activeAssistant", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message within a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "assistantId": { "type": "string", "enum": ["MMC_BOLT", "FRIDAY", "CODDER", "BIGAPPLE"] },
+        "content": { "type": "string" },
+        "attachmentType": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "localImagePath": { "type": "string" },
+        "feedback": { "type": "string", "enum": ["none", "up", "down"] },
+        "edited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "role", "assistantId", "content", "feedback", "edited", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Configurable subscription plan tier and quota limits.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "monthlyPricePkr": { "type": "integer" },
+        "yearlyPricePkr": { "type": "integer" },
+        "questionLimit": { "type": "integer" },
+        "questionWindow": { "type": "string", "enum": ["rolling_hour", "daily", "unlimited"] },
+        "imageLimit": { "type": "integer" },
+        "imageWindow": { "type": "string", "enum": ["rolling_hour", "daily", "unlimited"] },
+        "allowedAssistants": { "type": "array" },
+        "freeImagesEnabled": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "monthlyPricePkr", "yearlyPricePkr", "questionLimit", "questionWindow", "imageLimit", "imageWindow", "allowedAssistants", "freeImagesEnabled", "enabled", "updatedAt"]
+    },
+    "PublicSystemConfig": {
+      "title": "PublicSystemConfig",
+      "description": "Public platform branding, announcement, maintenance mode, and enabled features.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "announcementBanner": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "enabledAssistants": { "type": "array" },
+        "enabledPaymentProviders": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "tagline", "announcementBanner", "maintenanceMode", "enabledAssistants", "enabledPaymentProviders", "updatedAt"]
+    },
+    "AdminAiConfig": {
+      "title": "AdminAiConfig",
+      "description": "Admin-only AI routing and model configuration.",
+      "type": "object",
+      "properties": {
+        "generalModelId": { "type": "string" },
+        "fridayModelId": { "type": "string" },
+        "codderModelId": { "type": "string" },
+        "imageModelId": { "type": "string" },
+        "fallbackModelId": { "type": "string" },
+        "totalApiRequests": { "type": "integer" },
+        "totalImageRequests": { "type": "integer" },
+        "totalErrors": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["generalModelId", "fridayModelId", "codderModelId", "imageModelId", "fallbackModelId", "totalApiRequests", "totalImageRequests", "totalErrors", "updatedAt"]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "Per-request usage tracking and refund status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "assistantId": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["chat", "image"] },
+        "status": { "type": "string", "enum": ["reserved", "completed", "refunded", "failed"] },
+        "estimatedTokens": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "assistantId", "requestType", "status", "estimatedTokens", "createdAt", "updatedAt"]
+    },
+    "FeedbackItem": {
+      "title": "FeedbackItem",
+      "description": "Message rating feedback submitted by users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "assistantId": { "type": "string" },
+        "rating": { "type": "string", "enum": ["up", "down"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "messageId", "assistantId", "rating", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Subscription payment intent and verification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string", "enum": ["pro", "mmc_plus"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "provider": { "type": "string", "enum": ["stripe", "paypal", "jazzcash", "easypaisa"] },
+        "amountPkr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_verification", "verified", "rejected", "refunded"] },
+        "referenceNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "billingCycle", "provider", "amountPkr", "status", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable administrator action audit log.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "targetId", "details", "createdAt"]
+    },
+    "SharedConversation": {
+      "title": "SharedConversation",
+      "description": "Publicly readable snapshot of a shared conversation accessible by unguessable shareId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "title": { "type": "string" },
+        "folder": { "type": "string" },
+        "activeAssistant": { "type": "string", "enum": ["MMC_BOLT", "FRIDAY", "CODDER", "BIGAPPLE"] },
+        "authorDisplayName": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "title", "folder", "activeAssistant", "authorDisplayName", "messageCount", "messages", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and subscription status."
+    },
+    "/users/{userId}/usage/{usageDocId}": {
+      "schema": { "$ref": "#/entities/UsageCounter" },
+      "description": "Per-user atomic usage counters."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages in a user conversation."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlan" },
+      "description": "Subscription plan catalog."
+    },
+    "/systemConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PublicSystemConfig" },
+      "description": "System configuration documents (public and ai_admin)."
+    },
+    "/usageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/UsageLog" },
+      "description": "Request usage audit logs."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackItem" },
+      "description": "User feedback on assistant responses."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Subscription payment records."
+    },
+    "/adminAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable admin action audit trail."
+    },
+    "/sharedConversations/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedConversation" },
+      "description": "Publicly readable conversation share links scoped to unguessable IDs."
+    }
+  }
+}
